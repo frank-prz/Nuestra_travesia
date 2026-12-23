@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff4f6">
+  <title>Nuestra historia | 6 meses contigo</title>
+  <style>
+    :root{
+      --rose:#d97891;--deep:#8f4058;--soft:#fff1f4;--cream:#fffaf8;
+      --ink:#583b43;--muted:#94777e;--line:#f0d9df;--white:#fff;
+      --shadow:0 18px 55px rgba(143,64,88,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.7}
+    button{font:inherit}
+    .progress{position:fixed;top:0;left:0;height:4px;background:var(--rose);width:0;z-index:20}
+    .nav{position:fixed;top:4px;left:0;right:0;z-index:15;display:flex;justify-content:center;gap:22px;padding:13px 12px;background:rgba(255,250,248,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(240,217,223,.7)}
+    .nav a{color:var(--deep);text-decoration:none;font:12px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+    .nav a:hover{color:var(--rose)}
+    .music{position:fixed;right:18px;bottom:18px;z-index:18;border:0;border-radius:50px;padding:12px 17px;background:var(--deep);color:white;box-shadow:var(--shadow);cursor:pointer;font:13px Arial,sans-serif}
+    .hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 22px 70px;position:relative;overflow:hidden;background:radial-gradient(circle at 15% 20%,#ffe4eb 0,transparent 28%),radial-gradient(circle at 85% 75%,#f9dce5 0,transparent 25%),linear-gradient(145deg,#fffaf8,#fff0f4)}
+    .hero:before,.hero:after{content:"✿";position:absolute;color:#e9a6b5;opacity:.45;font-size:100px}
+    .hero:before{top:14%;left:8%;transform:rotate(-20deg)}.hero:after{bottom:10%;right:9%;transform:rotate(20deg)}
+    .hero-inner{max-width:800px;position:relative;z-index:1}
+    .eyebrow{font:12px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--rose)}
+    h1{font-size:clamp(42px,8vw,82px);line-height:1.05;color:var(--deep);font-weight:normal;margin:18px 0}
+    .subtitle{font-size:clamp(17px,2.5vw,22px);color:var(--muted);max-width:620px;margin:0 auto 28px}
+    .date-pill{display:inline-block;border:1px solid #e9bac6;border-radius:50px;padding:8px 18px;color:var(--deep);font:12px Arial,sans-serif;letter-spacing:1px}
+    .heart{color:var(--rose);font-size:25px;margin:24px}
+    .cta{display:inline-block;text-decoration:none;background:var(--deep);color:white;padding:13px 25px;border-radius:50px;font:13px Arial,sans-serif;letter-spacing:.5px;box-shadow:var(--shadow);transition:.2s}
+    .cta:hover{transform:translateY(-3px);background:var(--rose)}
+    section{padding:90px 22px}
+    .wrap{max-width:1050px;margin:auto}
+    .section-head{text-align:center;margin-bottom:42px}
+    .kicker{font:11px Arial,sans-serif;color:var(--rose);letter-spacing:3px;text-transform:uppercase}
+    h2{font-size:clamp(31px,5vw,48px);font-weight:normal;color:var(--deep);margin:8px 0}
+    .intro{max-width:700px;margin:0 auto;color:var(--muted);text-align:center}
+    .story{background:white}
+    .story-card{max-width:800px;margin:auto;background:var(--cream);border:1px solid var(--line);border-radius:24px;padding:clamp(25px,5vw,52px);box-shadow:var(--shadow);font-size:18px}
+    .story-card p{margin:0 0 18px}.story-card p:last-child{margin:0}
+    .timeline{position:relative;max-width:850px;margin:0 auto}
+    .timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:#e8bdc8}
+    .moment{width:50%;padding:0 35px 40px;position:relative}
+    .moment:nth-child(odd){margin-left:50%}
+    .moment:nth-child(even){text-align:right}
+    .moment:before{content:"♥";position:absolute;top:8px;left:-11px;color:var(--rose);background:var(--cream);font-size:19px}
+    .moment:nth-child(even):before{left:auto;right:-10px}
+    .moment h3{color:var(--deep);font-size:22px;font-weight:normal;margin:0 0 7px}
+    .moment p{color:var(--muted);margin:0}
+    .moment time{font:11px Arial,sans-serif;letter-spacing:1px;color:var(--rose);text-transform:uppercase}
+    .special-date{display:inline-block;background:var(--soft);border-radius:14px;padding:13px 18px;margin:12px 0;color:var(--deep);font:13px Arial,sans-serif;letter-spacing:1px}
+    .gallery{background:var(--soft)}
+    .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .photo{background:white;padding:10px 10px 17px;box-shadow:0 8px 25px rgba(143,64,88,.1);transform:rotate(var(--tilt,0deg));transition:.25s}
+    .photo:hover{transform:translateY(-6px) rotate(0deg)}
+    .photo img{width:100%;height:250px;object-fit:cover;display:block;background:#f9e4e9}
+    .photo figcaption{text-align:center;color:var(--muted);font-style:italic;padding-top:10px;font-size:15px}
+    .reasons{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:35px}
+    .reason{background:white;border:1px solid var(--line);border-radius:18px;padding:23px;text-align:center;box-shadow:0 8px 25px rgba(143,64,88,.06)}
+    .reason span{font-size:27px}.reason p{margin:8px 0 0;color:var(--deep)}
+    .letter{background:linear-gradient(135deg,#fff1f4,#fffaf8)}
+    .letter-box{max-width:760px;margin:auto;background:white;border:1px solid var(--line);border-radius:24px;padding:clamp(25px,5vw,55px);box-shadow:var(--shadow);position:relative}
+    .letter-box:before{content:"♡";position:absolute;top:15px;right:25px;color:#f0c5cf;font-size:35px}
+    .letter-box p{font-size:18px}.signature{font-style:italic;color:var(--deep);font-size:23px;margin-top:30px}
+    .final{background:var(--deep);color:#fff4f6;text-align:center;padding:100px 22px}
+    .final h2{color:white}.final p{max-width:680px;margin:15px auto;color:#f7dfe5;font-size:18px}
+    .final .heart{color:#ffc4d2}
+    footer{text-align:center;padding:22px;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:1px;background:var(--cream)}
+    .fade{opacity:0;transform:translateY(18px);transition:opacity .8s,transform .8s}.fade.show{opacity:1;transform:none}
+    @media(max-width:700px){
+      .nav{gap:12px;overflow-x:auto;justify-content:flex-start}.nav a{white-space:nowrap;font-size:10px}
+      .photos{grid-template-columns:repeat(2,1fr)}.photo img{height:190px}
+      .reasons{grid-template-columns:1fr 1fr}
+      .timeline:before{left:8px}.moment,.moment:nth-child(odd){width:100%;margin:0;padding:0 0 35px 35px;text-align:left}
+      .moment:before,.moment:nth-child(even):before{left:-2px;right:auto}
+    }
+    @media(max-width:420px){.photos{grid-template-columns:1fr 1fr;gap:10px}.photo{padding:7px 7px 12px}.photo img{height:150px}.reasons{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <nav class="nav">
+    <a href="#historia">Nuestra historia</a><a href="#momentos">Momentos</a><a href="#fotos">Fotos</a><a href="#carta">Mi carta</a>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner fade show">
+      <div class="eyebrow">Una historia escrita por nosotros</div>
+      <h1>Seis meses<br>contigo, mi reina</h1>
+      <p class="subtitle">Hay encuentros que parecen casualidad, pero terminan convirtiéndose en nuestros recuerdos favoritos.</p>
+      <div class="date-pill">29 DE ABRIL · 8:58 P. M. · EL COMIENZO</div>
+      <div class="heart">♡</div><br>
+      <a class="cta" href="#historia">Descubre nuestra historia ↓</a>
+    </div>
+  </header>
+
+  <section class="story" id="historia">
+    <div class="wrap">
+      <div class="section-head fade"><div class="kicker">Érase una vez...</div><h2>Cómo empezó todo</h2><p class="intro">De conocernos de hace tiempo a convertirnos en el lugar bonito del otro.</p></div>
+      <article class="story-card fade">
+        <p>Mi amor, aunque nos conocíamos desde hacía mucho tiempo, casi no hablábamos. Pero a principios de este año, por esos azares tan bonitos del destino, empezamos a vernos más y a hablar cada vez más seguido.</p>
+        <p>Entre risas, conversaciones y momentos felices, sin darme cuenta empecé a sentir algo muy especial por ti. Entonces llegó aquella invitación al cine. Sí, llegué un poquito tarde y sé que te molestó, pero todavía recuerdo que primero fuimos por un helado, conversamos y después vimos la película.</p>
+        <p>Al salir estaba demasiado nervioso. Me gustabas muchísimo, pero tenía miedo de decírtelo y que no sintieras lo mismo. Y justo cuando casi salíamos de aquel lugar, me jalaste de atrás y me besaste.</p>
+        <p>Ese beso cambió el significado de muchas cosas para mí. Nunca voy a olvidar aquella noche del <strong>29 de abril, a las 8:58 p. m.</strong> Desde entonces comenzó nuestra travesía.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="momentos">
+    <div class="wrap">
+      <div class="section-head fade"><div class="kicker">Capítulos de nosotros</div><h2>Pequeños grandes momentos</h2><p class="intro">Cada recuerdo tiene su lugar en esta historia.</p></div>
+      <div class="timeline">
+        <div class="moment fade"><time>El comienzo</time><h3>Volvimos a encontrarnos</h3><p>Empezamos a hablar más, a compartir risas y a descubrir que había algo especial entre nosotros.</p></div>
+        <div class="moment fade"><time>29 de abril · 8:58 p. m.</time><h3>El primer beso</h3><p>Una salida al cine, un poquito de nervios y un beso inesperado que se quedó para siempre en mi memoria.</p><div class="special-date">29 · 04 · 8:58 P. M. ♡</div></div>
+        <div class="moment fade"><time>Unos días después</time><h3>Una historia que siguió creciendo</h3><p>Hubo un momento en que no estábamos en la misma página. Me sentí triste, pero volvimos a hablar y el tiempo nos permitió descubrir que también te gustaba.</p></div>
+        <div class="moment fade"><time>Nuestro sí</time><h3>La pregunta del KFC</h3><p>Te pregunté si querías ser mi novia. Tal vez el lugar no fue el más elegante —todavía me río de eso—, pero el resultado hizo que fuera inolvidable.</p></div>
+        <div class="moment fade"><time>Estos seis meses</time><h3>Elegirnos y aprender</h3><p>Hemos tenido días preciosos y también dificultades. Las hemos ido afrontando, aprendiendo y construyendo nuestra relación poquito a poquito.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="fotos">
+    <div class="wrap">
+      <div class="section-head fade"><div class="kicker">Nuestro álbum</div><h2>Recuerdos que guardo contigo</h2><p class="intro">.</p></div>
+      <div class="photos">
+        <figure class="photo fade" style="--tilt:-2deg"><img src="assets/fotos/foto1.jpeg" alt="Nuestro recuerdo 1" onerror="this.src=placeholder(1)"><figcaption>Un recuerdo contigo ♡</figcaption></figure>
+        <figure class="photo fade" style="--tilt:2deg"><img src="assets/fotos/foto2.jpeg" alt="Nuestro recuerdo 2" onerror="this.src=placeholder(2)"><figcaption>De mis días favoritos</figcaption></figure>
+        <figure class="photo fade" style="--tilt:-1deg"><img src="assets/fotos/foto3.jpeg" alt="Nuestro recuerdo 3" onerror="this.src=placeholder(3)"><figcaption>Mi lugar feliz</figcaption></figure>
+        <figure class="photo fade" style="--tilt:2deg"><img src="assets/fotos/foto4.jpeg" alt="Nuestro recuerdo 4" onerror="this.src=placeholder(4)"><figcaption>Siempre tú</figcaption></figure>
+        <figure class="photo fade" style="--tilt:-2deg"><img src="assets/fotos/foto5.jpeg" alt="Nuestro recuerdo 5" onerror="this.src=placeholder(5)"><figcaption>Qué bonito coincidir</figcaption></figure>
+        <figure class="photo fade" style="--tilt:1deg"><img src="assets/fotos/foto6.jpeg" alt="Nuestro recuerdo 6" onerror="this.src=placeholder(6)"><figcaption>Y los que nos faltan...</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head fade"><div class="kicker">Hay tantas cosas...</div><h2>Lo que amo de ti</h2><p class="intro">No se trata solamente de los grandes momentos. También son esas pequeñas cosas que te hacen ser tú.</p></div>
+      <div class="reasons">
+        <div class="reason fade"><span>♡</span><p>Tu sonrisa y la forma en que iluminas mis días.</p></div>
+        <div class="reason fade"><span>🌷</span><p>Tus ocurrencias y todas las risas que compartimos.</p></div>
+        <div class="reason fade"><span>✨</span><p>Tu manera de ser y esos detalles tan tuyos.</p></div>
+        <div class="reason fade"><span>💗</span><p>La tranquilidad y felicidad de estar a tu lado.</p></div>
+        <div class="reason fade"><span>🫶</span><p>Nuestras conversaciones, incluso las más simples.</p></div>
+        <div class="reason fade"><span>∞</span><p>Que cada día podamos seguir conociéndonos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="letter" id="carta">
+    <div class="wrap">
+      <div class="section-head fade"><div class="kicker">Con todo mi cariño</div><h2>Una carta para ti, mi corazón de melón</h2></div>
+      <article class="letter-box fade">
+        <p>Mi reina, mi amor:</p>
+        <p>Hoy cumplimos seis meses y quería regalarte algo que pudieras guardar y volver a visitar cuando quisieras recordar nuestra historia.</p>
+        <p>No voy a decir que todo ha sido perfecto, porque los dos sabemos que hemos tenido dificultades. Pero me hace feliz saber que seguimos aquí, aprendiendo a comprendernos, cuidándonos y construyendo algo que significa muchísimo para mí.</p>
+        <p>Quiero que sepas que agradezco cada abrazo, cada beso, cada salida, cada conversación y cada instante que me has regalado. Me emociona pensar en todos los lugares que todavía nos faltan por conocer y en los recuerdos que aún no hemos creado.</p>
+        <p>Y sí, tengo una pequeña cuenta pendiente: algún día quiero volver a preguntarte si quieres ser mi novia, esta vez en un lugar mucho más bonito que aquel KFC. Porque mereces un momento tan especial como lo eres tú para mí.</p>
+        <p>Gracias por estos seis meses, mi corazón de melón. Si pudiera volver al principio, volvería a conocerte y volvería a elegirte.</p>
+        <p class="signature">Con todo mi amor, para mi reina. ♡</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="eyebrow" style="color:#f4b9c8">Y esto apenas comienza</div>
+    <h2>Felices seis meses, mi amor</h2>
+    <div class="heart">♥</div>
+    <p>Gracias por llegar a mi vida y llenarla de recuerdos que quiero conservar para siempre. Ojalá nos queden muchísimos capítulos por escribir.</p>
+    <p style="font-size:26px">Te amo, mi reina. ♡</p>
+    <a class="cta" style="background:#fff;color:#8f4058;margin-top:15px" href="#inicio" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Volver al comienzo ↑</a>
+  </section>
+  <footer>HECHO CON AMOR · NUESTRA HISTORIA · 6 MESES ♡</footer>
+
+  <audio id="bgMusic" loop>
+    <source src="assets/musica/MonLaferte.mpeg" type="audio/mpeg">
+  </audio>
+  <button class="music" id="musicBtn" type="button">♫ Activar música</button>
+
+  <script>
+    function placeholder(n){
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="700" height="500"><rect width="100%" height="100%" fill="#f9e4e9"/><text x="50%" y="45%" text-anchor="middle" font-family="Georgia" font-size="58" fill="#d97891">♡</text><text x="50%" y="62%" text-anchor="middle" font-family="Arial" font-size="24" fill="#8f4058">Agrega foto ${n}</text></svg>`;
+      return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
+    }
+    const audio=document.getElementById('bgMusic'), musicBtn=document.getElementById('musicBtn');
+    musicBtn.addEventListener('click',async()=>{
+      if(audio.paused){try{await audio.play();musicBtn.textContent='♫ Pausar música';}catch(e){musicBtn.textContent='No se pudo reproducir';}}
+      else{audio.pause();musicBtn.textContent='♫ Activar música';}
+    });
+    const progress=document.getElementById('progress');
+    window.addEventListener('scroll',()=>{
+      const max=document.documentElement.scrollHeight-window.innerHeight;
+      progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%';
+    });
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target);}});
+    },{threshold:.12});
+    document.querySelectorAll('.fade:not(.show)').forEach(el=>observer.observe(el));
+  </script>
+</body>
+</html>
